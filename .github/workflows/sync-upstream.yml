@@ -56,8 +56,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           BRANCH=$(git branch --show-current)
-          git push origin $BRANCH
+          git push -u origin "$BRANCH"
           gh pr create \
+            --base main \
+            --head "$BRANCH" \
             --title "🔄 Sync upstream changes" \
             --body "Automated sync from upstream. Review for Chinese UI text." \
             --label "upstream-sync"
