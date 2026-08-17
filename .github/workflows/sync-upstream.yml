@@ -38,6 +38,16 @@ jobs:
             echo "has_changes=true" >> $GITHUB_OUTPUT
           fi
 
+      - name: Ensure label exists
+        if: steps.check.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create "upstream-sync" \
+            --description "Automated upstream sync" \
+            --color "1D76DB" \
+            || true
+
       - name: Attempt merge
         if: steps.check.outputs.has_changes == 'true'
         id: merge
